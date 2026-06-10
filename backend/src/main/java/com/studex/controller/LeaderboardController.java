@@ -1,0 +1,2 @@
+package com.studex.controller;import com.studex.repo.UserRepo;import org.springframework.web.bind.annotation.*;import java.util.*;
+@RestController @RequestMapping("/api/leaderboard") public class LeaderboardController{private final UserRepo users;public LeaderboardController(UserRepo u){users=u;}@GetMapping("/global") public List<Map<String,Object>> global(){return List.of(Map.of("rank",1,"name","Bagus Wijaya","xp",1200),Map.of("rank",2,"name","Maya Scholar","xp",980),Map.of("rank",3,"name","Rafi Matrix","xp",760));}}

@@ -1,0 +1,3 @@
+package com.studex.controller;
+import com.studex.model.*;import com.studex.repo.*;import org.springframework.web.bind.annotation.*;import java.util.*;
+@RestController @RequestMapping("/api/tasks") public class TaskController{private final TaskRepo repo;public TaskController(TaskRepo r){repo=r;}@GetMapping public List<TaskItem> all(){return repo.findAll();}@PostMapping public TaskItem create(@RequestBody TaskItem t){return repo.save(t);}@PatchMapping("/{id}/complete") public TaskItem done(@PathVariable Long id){TaskItem t=repo.findById(id).orElseThrow();t.status="done";return repo.save(t);}@DeleteMapping("/{id}") public void del(@PathVariable Long id){repo.deleteById(id);}}

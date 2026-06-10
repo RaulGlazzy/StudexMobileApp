@@ -1,0 +1,2 @@
+package com.studex.controller;import org.springframework.web.bind.annotation.*;import java.util.*;
+@RestController @RequestMapping("/api/study") public class StudyController{@PostMapping("/complete") public Map<String,Object> complete(@RequestBody Map<String,Object> b){int correct=(int)b.getOrDefault("correct",0);int total=(int)b.getOrDefault("total",1);return Map.of("accuracy",Math.round(correct*100.0/Math.max(total,1)),"earnedXP",correct*20,"newXP",120+correct*20,"newLevel",2);}}

@@ -1,0 +1,1 @@
+package com.studex.repo; import com.studex.model.Flashcard; import org.springframework.data.jpa.repository.JpaRepository; import java.util.*; public interface FlashcardRepo extends JpaRepository<Flashcard,Long>{List<Flashcard> findByCourseId(Long courseId);}

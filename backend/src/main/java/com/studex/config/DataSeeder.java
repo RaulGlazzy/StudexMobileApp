@@ -1,0 +1,10 @@
+package com.studex.config;
+import com.studex.model.*;import com.studex.repo.*;import org.springframework.boot.CommandLineRunner;import org.springframework.context.annotation.Bean;import org.springframework.context.annotation.Configuration;import java.time.LocalDate;
+@Configuration public class DataSeeder{
+ @Bean CommandLineRunner seed(UserRepo users,CourseRepo courses,FlashcardRepo cards,TaskRepo tasks){return args->{
+  if(users.count()==0){User u=new User();u.name="Bagus Wijaya";u.email="bagus@studex.local";u.password="studex123";users.save(u);} 
+  if(courses.count()==0){String[] names={"Linear Algebra","Calculus","Discrete Mathematics","Physics — Electricity"}; for(String n:names){Course c=new Course();c.title=n;c.category=n.contains("Linear")||n.contains("Calculus")?"Math":n.contains("Physics")?"Engineering":"CS";c.description="Focused Studex course with flashcards, XP, and practice modules.";c.progress=n.equals("Linear Algebra")?68:25;c.enrolled=true;courses.save(c);} }
+  if(cards.count()==0){Long cid=1L; String[][] q={{"What is a vector space?","A set with vector addition and scalar multiplication satisfying closure, associativity, identity, inverse, and distributive axioms."},{"When are vectors linearly independent?","When no vector in the set can be written as a linear combination of the others; equivalently only trivial coefficients solve the zero combination."},{"What is the determinant used for?","It tells invertibility, area/volume scaling, and orientation. A matrix is invertible iff determinant is nonzero."},{"What is an eigenvector?","A nonzero vector v such that Av = λv for some scalar λ."},{"What does rank mean?","The dimension of the column space, equal to the maximum number of linearly independent columns."}}; for(String[] x:q){Flashcard f=new Flashcard();f.courseId=cid;f.topic="Linear Algebra Core";f.question=x[0];f.answer=x[1];cards.save(f);} }
+  if(tasks.count()==0){TaskItem t=new TaskItem();t.title="Review Linear Algebra flashcards";t.description="Finish 5 active recall cards.";t.dueDate=LocalDate.now().plusDays(1);t.xpReward=50;tasks.save(t);} 
+ };}
+}

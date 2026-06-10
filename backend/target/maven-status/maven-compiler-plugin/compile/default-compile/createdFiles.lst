@@ -1,0 +1,16 @@
+com\studex\repo\TaskRepo.class
+com\studex\controller\AuthController.class
+com\studex\StudexApiApplication.class
+com\studex\config\CorsConfig.class
+com\studex\config\DataSeeder.class
+com\studex\repo\FlashcardRepo.class
+com\studex\model\Flashcard.class
+com\studex\repo\CourseRepo.class
+com\studex\controller\CourseController.class
+com\studex\model\User.class
+com\studex\controller\TaskController.class
+com\studex\model\TaskItem.class
+com\studex\model\Course.class
+com\studex\controller\LeaderboardController.class
+com\studex\controller\StudyController.class
+com\studex\repo\UserRepo.class
